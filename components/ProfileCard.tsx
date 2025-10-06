@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View, Image } from "react-native";
 
 // Define the props interface for type safety
 interface ProfileCardProps {
@@ -9,23 +9,26 @@ interface ProfileCardProps {
 }
 
 // The component receives 'props' as an argument.
-// We use destructuring to get the values we need directly.
 const ProfileCard: React.FC<ProfileCardProps> = ({
   name,
   jobTitle,
   imageUrl,
 }) => {
   return (
-    <>
-      <Text>Replace this part with your soluce</Text>
-    </>
+    <View style={styles.card}>
+      <Image source={{ uri: imageUrl }} style={styles.image} />
+      <View style={styles.textContainer}>
+        <Text style={styles.name}>{name}</Text>
+        <Text style={styles.jobTitle}>{jobTitle}</Text>
+      </View>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#fff",
-    borderRadius: 16,
+    backgroundColor: "pink",
+    borderRadius: 50,
     padding: 20,
     margin: 16,
     flexDirection: "row",
@@ -47,11 +50,13 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 20,
     fontWeight: "bold",
+    color: "white",
   },
   jobTitle: {
     fontSize: 16,
-    color: "gray",
+    color: "white",
   },
 });
 
 export default ProfileCard;
+
